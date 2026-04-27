@@ -1,0 +1,11 @@
+{
+    "name": "RBAC",
+    "alias": "rbac",
+    "description": "Role-Based Access Control module",
+    "keywords": ["rbac", "roles", "permissions"],
+    "priority": 0,
+    "providers": [
+        "Modules\\RBAC\\Providers\\RBACServiceProvider"
+    ],
+    "files": []
+}
