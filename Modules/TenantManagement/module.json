@@ -1,0 +1,11 @@
+{
+    "name": "TenantManagement",
+    "alias": "tenantmanagement",
+    "description": "Landlord tenant management module",
+    "keywords": ["tenant", "management", "landlord"],
+    "priority": 0,
+    "providers": [
+        "Modules\\TenantManagement\\Providers\\TenantManagementServiceProvider"
+    ],
+    "files": []
+}
