@@ -12,7 +12,7 @@
             <i class="pi pi-building text-xl"></i>
           </div>
           <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
-            CRM  Portal
+            CRM Portal
           </h1>
           <p class="text-sm text-slate-500">Sign in to manage your CRM platform</p>
         </div>
@@ -111,7 +111,8 @@
           Your CRM Platform,<br>Under Control.
         </h2>
         <p class="text-indigo-200 text-sm leading-relaxed max-w-sm">
-          Provision tenants, manage subscriptions, monitor domains, and oversee your entire platform — all from one place.
+          Provision tenants, manage subscriptions, monitor domains, and oversee your entire platform — all from one
+          place.
         </p>
 
         <!-- Feature pills -->

@@ -23,15 +23,23 @@ class RouteServiceProvider extends ServiceProvider
     public function map(): void
     {
         $this->mapApiRoutes();
+        $this->mapTenantRoutes();
     }
 
-    /**
-     * Define the "api" routes for the application.
-     */
     protected function mapApiRoutes(): void
     {
         Route::middleware('api')
             ->prefix('api')
             ->group(module_path($this->name, '/routes/api.php'));
+    }
+
+    protected function mapTenantRoutes(): void
+    {
+        Route::middleware([
+            'web',
+            \Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
+            \Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains::class,
+            'tenant.active',
+        ])->group(module_path($this->name, '/routes/web.php'));
     }
 }

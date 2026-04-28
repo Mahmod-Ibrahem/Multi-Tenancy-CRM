@@ -84,7 +84,7 @@ const props = defineProps({
 defineEmits(['logout'])
 
 const page = usePage()
-const user = computed(() => page.props.auth?.admin ?? null)
+const user = computed(() => page.props.auth?.admin ?? page.props.auth?.user ?? null)
 
 function isActive(href) {
   if (href === '/admin') return page.url === '/admin' || page.url === '/admin/'

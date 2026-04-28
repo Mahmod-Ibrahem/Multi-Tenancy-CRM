@@ -42,7 +42,7 @@ class SyncTenantSuperAdminCredentials
             }
 
             if (! empty($credentials['password'])) {
-                $user->password = Hash::make($credentials['password']);
+                $user->password = $credentials['password'];
                 $changed = true;
             }
 

@@ -29,9 +29,7 @@
             </svg>
           </button>
 
-          <slot name="header">
-            <h1 class="text-base font-bold text-slate-800">Landlord Panel</h1>
-          </slot>
+          <h1 class="text-base font-bold text-slate-800">{{ title }}</h1>
         </div>
       </header>
 
@@ -52,6 +50,10 @@ import { ref } from 'vue'
 import { router } from '@inertiajs/vue3'
 import Toast from 'primevue/toast'
 import AppSidebar from '../../components/Shared/AppSidebar.vue'
+
+defineProps({
+  title: { type: String, default: 'Landlord Panel' },
+})
 
 const sidebarOpen = ref(false)
 

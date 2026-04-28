@@ -41,6 +41,20 @@ class HandleInertiaRequests extends Middleware
                 'admin' => fn () => $request->user('admin')
                     ? $request->user('admin')->only('id', 'name', 'email')
                     : null,
+                'user' => function () use ($request) {
+                    if (! tenancy()->initialized) {
+                        return null;
+                    }
+                    $user = $request->user();
+                    if (! $user) {
+                        return null;
+                    }
+                    return [
+                        ...$user->only('id', 'name', 'email'),
+                        'roles'       => $user->getRoleNames(),
+                        'permissions' => $user->getAllPermissions()->pluck('name'),
+                    ];
+                },
             ],
             'flash' => [
                 'success'               => fn () => $request->session()->get('success'),
